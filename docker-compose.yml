@@ -1,0 +1,44 @@
+﻿services:
+  mysql:
+    image: mysql:8.0
+    container_name: gymmanagement_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: GymManagementDB
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
+    volumes:
+      - gymmanagement_mysql_data:/var/lib/mysql
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - gymmanagement_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: gymmanagement_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ""
+    ports:
+      - "8083:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - gymmanagement_network
+
+volumes:
+  gymmanagement_mysql_data:
+
+networks:
+  gymmanagement_network:
+    driver: bridge

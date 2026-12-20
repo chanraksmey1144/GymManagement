@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "GymManagement": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
