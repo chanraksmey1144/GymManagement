@@ -5,6 +5,7 @@ using GymManagement.Collections;
 using System.Globalization;
 using GymManagement.Database;
 using GymManagement.Services;
+using GymManagement.Queries;
 
 namespace GymManagement
 {
@@ -23,6 +24,7 @@ namespace GymManagement
         // DATABASE CONNECTION
         static DatabaseConnection databaseConnection = new DatabaseConnection();
         static TelegramService telegramService = new TelegramService();
+        static MemberQueries memberQueries = new MemberQueries();
         // MAIN METHOD
         static void Main(string[] args)
         {
@@ -63,6 +65,7 @@ namespace GymManagement
                 Console.WriteLine("13. Display List Collection");
                 Console.WriteLine("14. Display Dictionary Collection");
                 Console.WriteLine("15. Save All Collections");
+                Console.WriteLine("16. LINQ Operations");
                 Console.WriteLine("0. Exit");
                 Console.WriteLine("======================================");
 
@@ -131,6 +134,10 @@ namespace GymManagement
                         SaveCollectionData();
                         break;
 
+                    case "16":
+                        LINQMenu();
+                        break;
+
                     case "0":
                         SaveAllStorage();
 
@@ -150,6 +157,33 @@ namespace GymManagement
         }
 
         // LOAD MEMBERS WHEN APPLICATION STARTS
+        //static void LoadMembersAtStartup()
+        //{
+        //    Console.WriteLine("Loading Gym Management System...");
+
+        //    try
+        //    {
+        //        Console.WriteLine("Connecting to MySQL Database...");
+
+        //        bool connected = databaseConnection.TestConnection();
+
+        //        if (connected)
+        //        {
+        //            Console.WriteLine("MySQL connected successfully!");
+        //        }
+        //        else
+        //        {
+        //            Console.WriteLine("MySQL connection failed!");
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine("Database error!");
+        //        Console.WriteLine(ex.Message);
+        //    }
+
+        //    Pause();
+        //}
         static void LoadMembersAtStartup()
         {
             Console.WriteLine("Loading Gym Management System...");
@@ -708,6 +742,189 @@ namespace GymManagement
 
             Pause();
         }
+
+        static void LINQMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+
+                Console.WriteLine("========== LINQ OPERATIONS ==========");
+                Console.WriteLine("1. Search Member");
+                Console.WriteLine("2. Show VIP Members");
+                Console.WriteLine("3. Show Normal Members");
+                Console.WriteLine("4. Show All Members");
+                Console.WriteLine("0. Back to Main Menu");
+                Console.WriteLine("=====================================");
+
+                Console.Write("\nChoose Option: ");
+
+                string? choice = Console.ReadLine();
+
+                switch (choice)
+                {
+                    // 1. SEARCH MEMBER
+                    case "1":
+                    {
+                    Console.WriteLine("\n1. Search by Member ID");
+                    Console.WriteLine("2. Search by Member Name");
+
+                    Console.Write("\nChoose Search Type: ");
+
+                    string? searchType = Console.ReadLine();
+
+                    if (searchType == "1")
+                    {
+                        Console.Write("Enter Member ID: ");
+
+                        if (int.TryParse(
+                            Console.ReadLine(), out int id))
+                        {
+                            var member =
+                                memberQueries.SearchById(
+                                    gym.Members, id);
+
+                            if (member != null)
+                            {
+                                Console.WriteLine("\nMember Found!");
+                                member.DisplayInfo();
+                            }
+                            else
+                            {
+                                Console.WriteLine("\nMember Not Found!");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid Member ID!");
+                        }
+                    }
+                    else if (searchType == "2")
+                    {
+                        Console.Write("Enter Member Name: ");
+                        
+                        string name = Console.ReadLine() ?? "";
+                        
+                        var results =
+                            memberQueries.SearchByName(
+                                gym.Members, name);
+                        
+                        if (results.Count > 0)
+                        {
+                            Console.WriteLine("\nSearch Results:");
+
+                            foreach (var member in results)
+                            {
+                                member.DisplayInfo();
+                            }
+
+                            Console.WriteLine(
+                                $"Total Found: {results.Count}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nMember Not Found!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid Search Type!");
+                    }
+
+                    break;
+                }
+
+                // 2. SHOW VIP MEMBERS
+                case "2":
+                {
+                    var vipMembers =
+                        memberQueries.GetVIPMembers(gym.Members);
+
+                    Console.WriteLine("\n========== VIP MEMBERS ==========");
+
+                    if (vipMembers.Count == 0)
+                    {
+                        Console.WriteLine("No VIP Members Found!");
+                    }
+                    else
+                    {
+                        foreach (var member in vipMembers)
+                        {
+                            member.DisplayInfo();
+                        }
+
+                        Console.WriteLine(
+                            $"Total VIP Members: {vipMembers.Count}");
+                    }
+
+                    break;
+                }
+
+                // 3. SHOW NORMAL MEMBERS
+                case "3":
+                {
+                    var normalMembers =
+                        memberQueries.GetNormalMembers(gym.Members);
+                
+                    Console.WriteLine("\n========== NORMAL MEMBERS ==========");
+                
+                    if (normalMembers.Count == 0)
+                    {
+                        Console.WriteLine("No Normal Members Found!");
+                    }
+                    else
+                    {
+                        foreach (var member in normalMembers)
+                        {
+                            member.DisplayInfo();
+                        }
+                
+                        Console.WriteLine(
+                            $"Total Normal Members: {normalMembers.Count}");
+                    }
+                
+                    break;
+                }
+
+                // 4. SHOW ALL MEMBERS
+                case "4":
+                {
+                    var allMembers =
+                        memberQueries.GetAllMembers(gym.Members);
+
+                    Console.WriteLine("\n========== ALL GYM MEMBERS ==========");
+
+                    if (allMembers.Count == 0)
+                    {
+                        Console.WriteLine("No Members Found!");
+                    }
+                    else
+                    {
+                        foreach (var member in allMembers)
+                        {
+                            member.DisplayInfo();
+                        }
+
+                        Console.WriteLine(
+                            $"Total Members: {allMembers.Count}");
+                    }
+
+                    break;
+                }
+
+                // BACK TO MAIN MENU
+                case "0":
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid Option!");
+                    break;
+            }
+
+            Console.WriteLine("\nPress Enter to continue...");
+            Console.ReadLine();
+        }
+    }
 
         // PAUSE
         static void Pause()

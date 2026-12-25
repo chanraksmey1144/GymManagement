@@ -3,31 +3,16 @@
   <Member>
     <MemberId>1</MemberId>
     <MemberCode>001</MemberCode>
-    <FirstName>Haro</FirstName>
-    <LastName>Na</LastName>
-    <Gender>Female</Gender>
-    <DateOfBirth>2002-11-22T00:00:00</DateOfBirth>
-    <Phone>098765432</Phone>
-    <Email>harona@gmail.com</Email>
-    <Address>phnom penh</Address>
-    <JoinDate>2026-12-20T15:20:50.2371949+07:00</JoinDate>
-    <IsActive>true</IsActive>
-    <MembershipType>Normal Member</MembershipType>
-    <AnnualFee>120.00</AnnualFee>
-  </Member>
-  <Member>
-    <MemberId>2</MemberId>
-    <MemberCode>002</MemberCode>
-    <FirstName>Sa</FirstName>
-    <LastName>Ka</LastName>
+    <FirstName>Na</FirstName>
+    <LastName>Va</LastName>
     <Gender>Male</Gender>
     <DateOfBirth>2002-11-22T00:00:00</DateOfBirth>
     <Phone>09876543</Phone>
-    <Email>haka@gmail.com</Email>
+    <Email>nava@gmail.com</Email>
     <Address>phnom penh</Address>
-    <JoinDate>2026-12-20T15:24:26.3934711+07:00</JoinDate>
+    <JoinDate>2026-12-25T08:33:58.6501286+07:00</JoinDate>
     <IsActive>true</IsActive>
-    <MembershipType>VIP Member</MembershipType>
-    <AnnualFee>250.00</AnnualFee>
+    <MembershipType>Normal Member</MembershipType>
+    <AnnualFee>120.00</AnnualFee>
   </Member>
 </Members>

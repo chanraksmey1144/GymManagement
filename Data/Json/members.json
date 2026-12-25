@@ -2,31 +2,16 @@
   {
     "MemberId": 1,
     "MemberCode": "001",
-    "FirstName": "Haro",
-    "LastName": "Na",
-    "Gender": "Female",
-    "DateOfBirth": "2002-11-22T00:00:00",
-    "Phone": "098765432",
-    "Email": "harona@gmail.com",
-    "Address": "phnom penh",
-    "JoinDate": "2026-12-20T15:20:50.2371949+07:00",
-    "IsActive": true,
-    "MembershipType": "Normal Member",
-    "AnnualFee": 120.00
-  },
-  {
-    "MemberId": 2,
-    "MemberCode": "002",
-    "FirstName": "Sa",
-    "LastName": "Ka",
+    "FirstName": "Na",
+    "LastName": "Va",
     "Gender": "Male",
     "DateOfBirth": "2002-11-22T00:00:00",
     "Phone": "09876543",
-    "Email": "haka@gmail.com",
+    "Email": "nava@gmail.com",
     "Address": "phnom penh",
-    "JoinDate": "2026-12-20T15:24:26.3934711+07:00",
+    "JoinDate": "2026-12-25T08:33:58.6501286+07:00",
     "IsActive": true,
-    "MembershipType": "VIP Member",
-    "AnnualFee": 250.00
+    "MembershipType": "Normal Member",
+    "AnnualFee": 120.00
   }
 ]

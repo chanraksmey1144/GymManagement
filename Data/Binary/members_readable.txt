@@ -2,28 +2,15 @@
 
 Member ID: 1
 Member Code: 001
-Name: Haro Na
-Gender: Female
+Name: Na Va
+Gender: Male
 Date of Birth: 2002-11-22
-Phone: 098765432
-Email: harona@gmail.com
+Phone: 09876543
+Email: nava@gmail.com
 Address: phnom penh
-Join Date: 2026-12-20
+Join Date: 2026-12-25
 Membership: Normal Member
 Annual Fee: $120.00
 Status: Active
 --------------------------------------------
-Member ID: 2
-Member Code: 002
-Name: Sa Ka
-Gender: Male
-Date of Birth: 2002-11-22
-Phone: 09876543
-Email: haka@gmail.com
-Address: phnom penh
-Join Date: 2026-12-20
-Membership: VIP Member
-Annual Fee: $250.00
-Status: Active
---------------------------------------------
-Total Members: 2
+Total Members: 1
