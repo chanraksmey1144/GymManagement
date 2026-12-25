@@ -1,15 +1,15 @@
 [
   {
-    "MemberId": 1,
-    "MemberCode": "001",
-    "FirstName": "Na",
-    "LastName": "Va",
-    "Gender": "Male",
+    "MemberId": 2,
+    "MemberCode": "002",
+    "FirstName": "na",
+    "LastName": "na",
+    "Gender": "female",
     "DateOfBirth": "2002-11-22T00:00:00",
-    "Phone": "09876543",
-    "Email": "nava@gmail.com",
+    "Phone": "098765432",
+    "Email": "na@gmail.com",
     "Address": "phnom penh",
-    "JoinDate": "2026-12-25T08:33:58.6501286+07:00",
+    "JoinDate": "2026-12-25T09:17:47.7031541+07:00",
     "IsActive": true,
     "MembershipType": "Normal Member",
     "AnnualFee": 120.00

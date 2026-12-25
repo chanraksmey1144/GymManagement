@@ -1,12 +1,12 @@
 ========== GYM MANAGEMENT MEMBERS ==========
 
-Member ID: 1
-Member Code: 001
-Name: Na Va
-Gender: Male
+Member ID: 2
+Member Code: 002
+Name: na na
+Gender: female
 Date of Birth: 2002-11-22
-Phone: 09876543
-Email: nava@gmail.com
+Phone: 098765432
+Email: na@gmail.com
 Address: phnom penh
 Join Date: 2026-12-25
 Membership: Normal Member

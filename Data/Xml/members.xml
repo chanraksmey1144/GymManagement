@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Members xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Member>
-    <MemberId>1</MemberId>
-    <MemberCode>001</MemberCode>
-    <FirstName>Na</FirstName>
-    <LastName>Va</LastName>
-    <Gender>Male</Gender>
+    <MemberId>2</MemberId>
+    <MemberCode>002</MemberCode>
+    <FirstName>na</FirstName>
+    <LastName>na</LastName>
+    <Gender>female</Gender>
     <DateOfBirth>2002-11-22T00:00:00</DateOfBirth>
-    <Phone>09876543</Phone>
-    <Email>nava@gmail.com</Email>
+    <Phone>098765432</Phone>
+    <Email>na@gmail.com</Email>
     <Address>phnom penh</Address>
-    <JoinDate>2026-12-25T08:33:58.6501286+07:00</JoinDate>
+    <JoinDate>2026-12-25T09:17:47.7031541+07:00</JoinDate>
     <IsActive>true</IsActive>
     <MembershipType>Normal Member</MembershipType>
     <AnnualFee>120.00</AnnualFee>
